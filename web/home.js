@@ -62,9 +62,18 @@ function renderReview() {
   }).join("");
 }
 
+async function loadToday() {
+  try {
+    $("today").innerHTML = dayView(await api("/api/day"), "You have not added any food today.");
+  } catch (err) {
+    $("today").innerHTML = `<p class="msg error">${esc(err.message)}</p>`;
+  }
+}
+
 async function loadReview() {
   pending = await api("/api/entries");
   renderReview();
+  await loadToday();
 }
 
 function startEdit(card, entry) {

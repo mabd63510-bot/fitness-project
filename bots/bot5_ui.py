@@ -121,6 +121,11 @@ def home(request: Request):
     return page(request, "home.html")
 
 
+@app.get("/history")
+def history_page(request: Request):
+    return page(request, "history.html")
+
+
 @app.get("/products")
 def products_page(request: Request):
     return page(request, "products.html")
@@ -273,6 +278,16 @@ def reject(entry_id: int, user_id: int = Depends(current_user)):
 def edit(entry_id: int, body: EditBody, user_id: int = Depends(current_user)):
     items = [i.model_dump() for i in body.items]
     return finish_review(user_id, entry_id, bot3.edit_entry(user_id, entry_id, items))
+
+
+@app.get("/api/day")
+def day_food(day: Optional[date] = None, user_id: int = Depends(current_user)):
+    return clean(bot3.get_day(user_id, day))
+
+
+@app.get("/api/history")
+def food_history(before: Optional[date] = None, user_id: int = Depends(current_user)):
+    return clean(bot3.history(user_id, before))
 
 
 @app.get("/api/products")

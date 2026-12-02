@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong id="who"></strong>
+  <a href="/">Home</a><a href="/history">History</a><a href="/products">Products</a><a href="/status">Bot Status</a>
+  <button class="link" id="signout">Sign out</button>
+</header>
+<main>
+  <section>
+    <h1>History</h1>
+    <p class="muted">Everything you ate, day by day. Food waiting for review is not counted yet.</p>
+    <form id="day-form" class="row">
+      <label>Go to a day <input id="day" type="date" required></label>
+      <button class="btn ghost">Show day</button>
+      <button class="btn ghost" id="all" type="button" hidden>Show all days</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+  <section>
+    <div id="days"></div>
+    <button class="btn ghost" id="older" type="button" hidden>Show older days</button>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+let oldest = null;
+
+function dayBlock(day, open) {
+  const n = day.items.length;
+  return `<details class="day" ${open ? "open" : ""}><summary><strong>${esc(showDate(day.day))}</strong>
+    <span>${esc(day.kcal)} kcal</span><span class="muted">${n} food${n === 1 ? "" : "s"}</span></summary>
+    ${dayView(day, "No food on this day.")}</details>`;
+}
+
+async function loadDays() {
+  const first = oldest === null;
+  const data = await api("/api/history" + (first ? "" : `?before=${oldest}`));
+  if (first) $("days").innerHTML = data.days.length ? "" : '<p class="muted">No food yet. Add some on the Home page.</p>';
+  $("days").insertAdjacentHTML("beforeend", data.days.map((d, n) => dayBlock(d, first && n === 0)).join(""));
+  if (data.days.length) oldest = data.days[data.days.length - 1].day;
+  $("older").hidden = !data.more;
+}
+
+const guard = (work) => async (e) => {
+  e.preventDefault();
+  showMsg($("msg"), "");
+  try { await work(); } catch (err) { showMsg($("msg"), err.message, true); }
+};
+
+$("day-form").onsubmit = guard(async () => {
+  const day = await api(`/api/day?day=${encodeURIComponent($("day").value)}`);
+  $("days").innerHTML = day.items.length ? dayBlock(day, true) : `<p class="muted">No food on ${esc(showDate(day.day))}.</p>`;
+  $("older").hidden = true;
+  $("all").hidden = false;
+});
+$("all").onclick = guard(async () => { oldest = null; $("all").hidden = true; await loadDays(); });
+$("older").onclick = guard(loadDays);
+startNav().then(loadDays).catch((err) => showMsg($("msg"), err.message, true));
+</script>
+</body>
+</html>

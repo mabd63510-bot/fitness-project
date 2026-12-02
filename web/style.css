@@ -43,6 +43,12 @@ td input, td select { margin: 0; padding: 5px 6px; min-width: 70px; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
 .badge.ok { color: var(--accent); } .badge.warn { color: var(--warn); } .badge.error { color: var(--danger); } .badge.none { color: var(--muted); }
+details.day { border-top: 1px solid var(--line); padding: 10px 0; }
+details.day:first-child { border-top: 0; }
+details.day summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+details.day summary::before { content: "+"; color: var(--muted); width: 10px; }
+details.day[open] summary::before { content: "-"; }
+details.day[open] summary { margin-bottom: 10px; }
 .bots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .bot h2 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .bot ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }

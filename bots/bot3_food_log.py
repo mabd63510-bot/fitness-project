@@ -86,3 +86,23 @@ def list_entries(user_id, status="pending", limit=20):
         entry["items"] = db.rows("SELECT id, food, grams, `count`, kcal, kcal_source, route, logged_at "
                                  "FROM daily_food_info WHERE entry_id = %s ORDER BY id", (entry["id"],))
     return entries
+
+
+def get_day(user_id, day=None):
+    """Food for one day (today if none is given). Food waiting for review is shown but not counted."""
+    day = day or db.one("SELECT CURDATE() AS today")["today"]
+    items = db.rows("SELECT d.food, d.grams, d.`count`, d.kcal, d.kcal_source, d.logged_at, e.status "
+                    "FROM daily_food_info d JOIN entries e ON e.id = d.entry_id "
+                    "WHERE d.user_id = %s AND e.status <> 'rejected' "
+                    "AND d.logged_at >= %s AND d.logged_at < DATE_ADD(%s, INTERVAL 1 DAY) "
+                    "ORDER BY d.logged_at, d.id", (user_id, day, day))
+    waiting = sum(i["kcal"] for i in items if i["status"] == "pending")
+    return {"day": day, "items": items, "kcal": sum(i["kcal"] for i in items) - waiting, "waiting_kcal": waiting}
+
+
+def history(user_id, before=None, limit=14):
+    """Days that have food, newest first. `more` says if there are older days."""
+    days = db.rows("SELECT DATE(d.logged_at) AS day FROM daily_food_info d JOIN entries e ON e.id = d.entry_id "
+                   "WHERE d.user_id = %s AND e.status <> 'rejected' AND d.logged_at < %s "
+                   "GROUP BY day ORDER BY day DESC LIMIT %s", (user_id, before or "9999-12-31", limit + 1))
+    return {"days": [get_day(user_id, r["day"]) for r in days[:limit]], "more": len(days) > limit}

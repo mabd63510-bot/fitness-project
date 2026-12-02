@@ -9,7 +9,7 @@
 <body>
 <header>
   <strong id="who"></strong>
-  <a href="/">Home</a><a href="/products">Products</a><a href="/status">Bot Status</a>
+  <a href="/">Home</a><a href="/history">History</a><a href="/products">Products</a><a href="/status">Bot Status</a>
   <button class="link" id="signout">Sign out</button>
 </header>
 <main>
@@ -21,6 +21,12 @@
       <button class="btn ghost">Update</button>
     </form>
     <p class="msg" id="weight-msg" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Today</h2>
+    <div id="today"><p class="muted">Loading...</p></div>
+    <p style="margin:10px 0 0"><a class="link" href="/history">See all days</a></p>
   </section>
 
   <section>
