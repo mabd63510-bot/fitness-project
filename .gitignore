@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+uploads/
+
+# Secrets and private files: never public
+.env.*
+!.env.example
+*password*
+*secret*.txt
+*apikey*
+*api key*
+*.pem
+*.key
+.claude/settings.local.json

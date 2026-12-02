@@ -1,0 +1,45 @@
+fitness automation pre alpha phase 
+
+
+
+i want an automation to be a web bage that  include a part that i can put a foto in it and it will detecets what food are in the picture and it 
+
+
+step one : i want a bot that that an input from me the input will be ( a picture that contanes food and drinks ) i want the bot to ditcit the food type and to estmate the amount of food that it contanes and i want the outputto be a list or a dictionry that have the food type and jow many grame are in the photo and how  many things are in 
+
+step 1.1:
+i want you to craet or to add a fieture to bot1 that now the type of the data and for wich bot to send it  
+
+step two :
+this step is not permenet it will be just for the first week 
+i want you to send for me the output of bot1 and you will ask for my approve of the data that he have collected 
+
+step three :
+this step is a bots that deels with the data , i want you to create two bots that work in the same database ,   i want you to connect to MySQL and open a database that is include two tables 
+
+step 3.1 
+ in this step i want to create a bot2 that deels with the personal info in the data base and wok on the  first table, it  is the user info , i want the table to have five  cullems the first one is  number culem that for each user we will give a number we will start from number 1 cullem num 2 is name cullem i want it to be the name of the persone cllume num 3 is the age of the person and cullem num 4 is the starting wight of the persone cullem num five is the current wight of the persone
+
+the triger for this bot will be when a person sign in or when a person add his current wight also in this bot their will be an input that will the user inter that is his birth date i want a a formule that monthly counts the user age and put it in cullem num 3  
+
+ step 3.2 
+in this step i want you to creat bot3 
+table num 2 is about the data that we have gathered from the output of bot1 it will be intered in the table thats name " daily food info " the first cullem will be the type of the food the seconde cullem will be the amount of the food and third  cullm will be when the info have intered i want this cullem to be like hh\dd\mm\yyyy and cullem num 4 i want the estmeted calures in the meel .
+
+the triger will be the when we will have a relvent data that send from bot1 
+
+step four : 
+in this step i want to creat a bot4 that ditict a product that i hade use like a drink or a spisfc food for examble ; redbull, yougort , milk like that things and i want him to samve it in the meels table that we will crate it will cutntane the cullems , one is the idntfier number and two the prudct name three calures i want the bot to analize the data that gathered from bot1 and see if their is any proudcts that can be add or their is any meel that repiet itself and it can be add as a meel 
+
+step five :
+we will create bot5 
+i wnat this bot to be ui bot that mange the ui in the web bage i want him to have a sign in as entry page after the sign in will be the name of the persone 
+after that in the seconde page i want home bage that have an icont to open the camera and add and the output of the camera will be send to bot1 also i want an icon to be a product lists that this icon take me to another page that countanes the info will be tacken from the database that bot4 made
+ 
+** i want  you to keep bot5 open for every improvement in the web bage 
+** i want to talk to one bot that is the manger that every bot send to him if their any problem or any thing but i want to see every bot is working 
+as before making any bot make atlas the main bot of the project that i will work with him 
+
+
+ **** this information is for the pre alpha phase 
+

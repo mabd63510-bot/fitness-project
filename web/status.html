@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Status</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong id="who"></strong>
+  <a href="/">Home</a><a href="/products">Products</a><a href="/status">Bot Status</a>
+  <button class="link" id="signout">Sign out</button>
+</header>
+<main>
+  <div>
+    <h1>Bot Status</h1>
+    <p class="muted">Every bot reports to Atlas. This page updates every 5 seconds.</p>
+    <p class="msg" id="msg" role="alert"></p>
+  </div>
+  <div class="bots" id="bots"></div>
+</main>
+<script src="/static/app.js"></script>
+<script>
+const LABEL = { ok: "Working", warn: "Warning", error: "Error" };
+async function refresh() {
+  try {
+    const bots = await api("/api/status");
+    showMsg($("msg"), "");
+    $("bots").innerHTML = bots.map((b) => {
+      const latest = b.recent[0];
+      const state = latest ? latest.status : "none";
+      const runs = b.recent.map((r) => `<li><span class="badge ${esc(r.status)}">${esc(LABEL[r.status])}</span>
+        ${esc(r.message)} <span class="muted">${esc(r.created_at)}</span></li>`).join("");
+      const error = b.last_error ? `<p class="err">Last error (${esc(b.last_error.created_at)}): ${esc(b.last_error.message)}</p>` : "";
+      return `<section class="bot"><h2>${esc(b.name)} <span class="badge ${esc(state)}">${esc(LABEL[state] || "No runs yet")}</span></h2>
+        ${error}<ul>${runs || '<li class="muted">No runs yet.</li>'}</ul></section>`;
+    }).join("");
+  } catch (err) {
+    showMsg($("msg"), err.message, true);
+  }
+}
+startNav().then(refresh).catch((err) => showMsg($("msg"), err.message, true));
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

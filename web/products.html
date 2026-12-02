@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong id="who"></strong>
+  <a href="/">Home</a><a href="/products">Products</a><a href="/status">Bot Status</a>
+  <button class="link" id="signout">Sign out</button>
+</header>
+<main>
+  <section>
+    <h1>Products and meals</h1>
+    <p class="muted">Bot4 fills this list. A meal is the same foods logged 3 or more times.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Type</th><th class="num">kcal</th><th>Unit</th><th class="num">Times seen</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+(async () => {
+  try {
+    await startNav();
+    const items = await api("/api/products");
+    $("list").innerHTML = items.map((p) => `<tr><td>${esc(p.name)}</td>
+      <td>${p.type === "meal" ? "Meal" : "Product"}</td><td class="num">${esc(p.kcal)}</td>
+      <td>${esc(p.unit)}</td><td class="num">${esc(p.times_seen)}</td></tr>`).join("");
+    if (!items.length) showMsg($("msg"), "No products yet.");
+  } catch (err) {
+    showMsg($("msg"), err.message, true);
+  }
+})();
+</script>
+</body>
+</html>

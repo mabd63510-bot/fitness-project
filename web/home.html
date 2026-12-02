@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Log</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong id="who"></strong>
+  <a href="/">Home</a><a href="/products">Products</a><a href="/status">Bot Status</a>
+  <button class="link" id="signout">Sign out</button>
+</header>
+<main>
+  <section>
+    <h1>Hi, <span id="hello"></span></h1>
+    <p class="muted" id="stats"></p>
+    <form id="weight-form" class="row">
+      <label>Current weight (kg) <input id="weight" type="number" step="0.1" min="20" max="500" required></label>
+      <button class="btn ghost">Update</button>
+    </form>
+    <p class="msg" id="weight-msg" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Add food</h2>
+    <form id="entry-form">
+      <label>Photos <input id="photos" type="file" accept="image/*,.heic,.heif" multiple></label>
+      <div class="thumbs" id="previews"></div>
+      <label>What did you eat? (optional if you added a photo)
+        <textarea id="text" maxlength="2000" placeholder="Example: 2 eggs, toast and a Red Bull"></textarea>
+      </label>
+      <button class="btn" id="send">Send to Bot1</button>
+      <p class="msg" id="entry-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="review-box">
+    <h2>Review <span class="muted" id="review-count"></span></h2>
+    <div id="review"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+<script src="/static/home.js"></script>
+</body>
+</html>
